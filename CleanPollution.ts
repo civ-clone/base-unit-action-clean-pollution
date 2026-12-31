@@ -1,5 +1,9 @@
 import { BusyContext } from '@civ-clone/core-unit/BusyRegistry';
 import {
+  PendingEffectRegistry,
+  instance as pendingEffectRegistryInstance,
+} from '@civ-clone/core-pending-effect';
+import {
   RuleRegistry,
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
@@ -35,9 +39,10 @@ export class CleanPollution extends DelayedAction {
     unit: Unit,
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
     tileImprovementRegistry: TileImprovementRegistry = tileImprovementRegistryInstance,
-    turn: Turn = turnInstance
+    turn: Turn = turnInstance,
+    pendingEffects: PendingEffectRegistry = pendingEffectRegistryInstance
   ) {
-    super(from, to, unit, ruleRegistry, turn);
+    super(from, to, unit, ruleRegistry, turn, pendingEffects);
 
     this._tileImprovementRegistry = tileImprovementRegistry;
   }
@@ -82,7 +87,8 @@ registerDelayedAction({
       (
         context as { tileImprovements?: TileImprovementRegistry }
       ).tileImprovements,
-      context.turn
+      context.turn,
+      context.pendingEffects
     ),
   complete: (unit, pendingEffect, action) => CleanPollution.complete(action),
 });
