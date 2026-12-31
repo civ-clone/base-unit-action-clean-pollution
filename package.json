@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-action-clean-pollution",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The CleanPollution unit action: a worker cleans the pollution off its tile, over the turns the ruleset gives it.",
   "repository": "git@github.com:civ-clone/base-unit-action-clean-pollution.git",
   "keywords": [
@@ -32,6 +32,7 @@
   },
   "dependencies": {
     "@civ-clone/base-tile-improvement-pollution": "^0.1.0",
+    "@civ-clone/core-pending-effect": "^0.1.0",
     "@civ-clone/core-rule": "^0.1.6",
     "@civ-clone/core-tile-improvement": "^0.1.6",
     "@civ-clone/core-turn-based-game": "^0.1.0",
